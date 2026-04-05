@@ -52,4 +52,8 @@ run = ["sh", "-c", "npm run start"]
 
   [nix]
   packages = ["zip"]
+
+[userenv]
+
+[userenv.shared]
   
