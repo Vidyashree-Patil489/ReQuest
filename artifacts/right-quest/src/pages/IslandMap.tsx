@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import Starfield from "@/components/Starfield";
 import OwlChatbot from "@/components/OwlChatbot";
 import { useGame } from "@/context/GameContext";
+import { useAuth } from "@/context/AuthContext";
 import { islands } from "@/data/quizData";
 
 const MAP_ISLANDS = [
@@ -58,6 +59,7 @@ export default function IslandMap() {
   const [, navigate] = useLocation();
   const [chatOpen, setChatOpen] = useState(false);
   const { level, xp, xpToNext, trophies, isIslandUnlocked, completedMissions } = useGame();
+  const { profile, signOut } = useAuth();
   const xpPct = Math.min((xp / xpToNext) * 100, 100);
 
   const totalDone = completedMissions.size;
@@ -96,6 +98,22 @@ export default function IslandMap() {
             <span className="text-sm">✅</span>
             <span className="text-xs font-black text-green-300">{totalDone}/{totalMissions}</span>
           </div>
+          <button
+            onClick={() => navigate("/leaderboard")}
+            className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 btn-game"
+            style={{ background: "rgba(245,158,11,0.15)", border: "1px solid rgba(245,158,11,0.4)" }}
+            title="Leaderboard"
+          >
+            <span className="text-sm">🏅</span>
+          </button>
+          <button
+            onClick={() => signOut()}
+            className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 btn-game"
+            style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.3)" }}
+            title={`Sign out${profile?.username ? ` (${profile.username})` : ""}`}
+          >
+            <span className="text-xs font-black text-red-400">↩</span>
+          </button>
         </div>
 
         {/* ── Title ── */}

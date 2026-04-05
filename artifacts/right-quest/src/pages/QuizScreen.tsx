@@ -4,6 +4,8 @@ import { ArrowLeft, Zap, Lightbulb, ChevronRight } from "lucide-react";
 import Starfield from "@/components/Starfield";
 import { islands, XP_PER_CORRECT, UNLOCK_ORDER } from "@/data/quizData";
 import { useGame } from "@/context/GameContext";
+import { useAuth } from "@/context/AuthContext";
+import { supabase } from "@/lib/supabase";
 
 type Phase = "brief" | "quiz" | "result";
 type AnswerState = "idle" | "correct" | "wrong";
@@ -242,6 +244,7 @@ export default function QuizScreen() {
   const { islandId, missionId } = useParams<{ islandId: string; missionId: string }>();
   const [, navigate] = useLocation();
   const { addXP, completeMission, completedMissions, unlockIsland, isIslandUnlocked } = useGame();
+  const { user, profile } = useAuth();
 
   const islandIdx = islands.findIndex((i) => i.id === islandId);
   const island = islands[islandIdx];
@@ -344,6 +347,23 @@ export default function QuizScreen() {
           unlockIsland(nextIslandId); setUnlockedNext(nextIslandId);
         }
         setPhase("result");
+        if (user) {
+          const now = new Date().toISOString();
+          supabase.from("progress").upsert({
+            user_id: user.id,
+            mission_id: key,
+            task_id: key,
+            completed: true,
+            completed_at: now,
+          }, { onConflict: "user_id,mission_id" }).then(() => {});
+          supabase.from("scores").insert({
+            user_id: user.id,
+            username: profile?.username ?? user.email ?? "Hero",
+            mission_id: key,
+            score: scoreRef.current,
+            created_at: now,
+          }).then(() => {});
+        }
       }
     }, 1100);
   }
