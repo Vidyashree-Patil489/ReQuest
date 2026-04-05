@@ -1,6 +1,21 @@
 import { Router } from "express";
+import Anthropic from "@anthropic-ai/sdk";
 
 const chatRouter = Router();
+
+function getAnthropicClient() {
+  const baseURL = process.env.AI_INTEGRATIONS_ANTHROPIC_BASE_URL;
+  const apiKey = process.env.AI_INTEGRATIONS_ANTHROPIC_API_KEY ?? process.env.ANTHROPIC_API_KEY;
+
+  if (!apiKey) {
+    throw new Error("No Anthropic API key configured");
+  }
+
+  return new Anthropic({
+    apiKey,
+    ...(baseURL ? { baseURL } : {}),
+  });
+}
 
 chatRouter.post("/chat", async (req, res) => {
   const { messages } = req.body as {
@@ -12,40 +27,19 @@ chatRouter.post("/chat", async (req, res) => {
     return;
   }
 
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) {
-    res.status(500).json({ error: "Anthropic API key not configured" });
-    return;
-  }
-
   try {
-    const response = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-api-key": apiKey,
-        "anthropic-version": "2023-06-01",
-      },
-      body: JSON.stringify({
-        model: "claude-haiku-4-5",
-        max_tokens: 256,
-        system:
-          "You are Wise Owl, a friendly AI assistant in the RightQuest children's rights learning app. You help children aged 8-16 understand their rights in simple, encouraging language. Keep responses short (2-3 sentences max). Use emojis occasionally. Topics: education rights, health rights, identity rights, safety rights, Indian Constitution, UNCRC.",
-        messages,
-      }),
+    const anthropic = getAnthropicClient();
+
+    const response = await anthropic.messages.create({
+      model: "claude-haiku-4-5",
+      max_tokens: 256,
+      system:
+        "You are Wise Owl, a friendly AI assistant in the RightQuest children's rights learning app. You help children aged 8-16 understand their rights in simple, encouraging language. Keep responses short (2-3 sentences max). Use emojis occasionally. Topics: education rights, health rights, identity rights, safety rights, Indian Constitution, UNCRC.",
+      messages,
     });
 
-    if (!response.ok) {
-      const err = await response.text();
-      req.log.error({ status: response.status, err }, "Anthropic API error");
-      res.status(502).json({ error: "AI service error" });
-      return;
-    }
-
-    const data = (await response.json()) as {
-      content: Array<{ type: string; text: string }>;
-    };
-    const text = data.content.find((c) => c.type === "text")?.text ?? "";
+    const text =
+      response.content.find((c) => c.type === "text")?.text ?? "";
     res.json({ reply: text });
   } catch (err) {
     req.log.error({ err }, "Chat error");

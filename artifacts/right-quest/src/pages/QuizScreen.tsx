@@ -49,36 +49,192 @@ function useCountdown(seconds: number, active: boolean) {
   return remaining;
 }
 
-/* Courtroom judge character */
-function JudgeChar() {
+/* Full courtroom scene illustration */
+function CourtroomScene() {
   return (
-    <svg width="110" height="130" viewBox="0 0 120 140" fill="none">
-      <rect x="10" y="90" width="100" height="50" rx="8" fill="#2d1a00"/>
-      <rect x="15" y="95" width="90" height="40" rx="6" fill="#3d2500"/>
-      <rect x="20" y="70" width="80" height="60" rx="10" fill="#1a0a00"/>
-      <path d="M30 78 Q60 68 90 78" fill="#2d1a00"/>
-      <circle cx="60" cy="50" r="28" fill="#d4956a"/>
-      <path d="M32 42 Q33 12 60 20 Q87 12 88 42 Q78 25 60 28 Q42 25 32 42Z" fill="#f5f0e8"/>
-      <path d="M32 42 Q29 56 33 66" stroke="#f5f0e8" strokeWidth="8" strokeLinecap="round" fill="none"/>
-      <path d="M88 42 Q91 56 87 66" stroke="#f5f0e8" strokeWidth="8" strokeLinecap="round" fill="none"/>
-      <circle cx="50" cy="50" r="4.5" fill="white"/><circle cx="70" cy="50" r="4.5" fill="white"/>
-      <circle cx="51" cy="50.5" r="3" fill="#1a0a0a"/><circle cx="71" cy="50.5" r="3" fill="#1a0a0a"/>
-      <ellipse cx="60" cy="56" rx="3" ry="2" fill="#c0785a"/>
-      <path d="M52 62 Q60 68 68 62" stroke="#8b4513" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
-      <ellipse cx="42" cy="58" rx="5" ry="3.5" fill="rgba(180,80,20,0.25)"/>
-      <ellipse cx="78" cy="58" rx="5" ry="3.5" fill="rgba(180,80,20,0.25)"/>
-      <rect x="25" y="80" width="70" height="5" rx="2" fill="#8b6914"/>
-      <path d="M20 82 Q60 70 100 82" fill="#c9a227" opacity="0.3"/>
+    <svg width="320" height="185" viewBox="0 0 320 185" fill="none" style={{ display: "block" }}>
+      {/* Background fill */}
+      <rect width="320" height="185" fill="#0d0704"/>
+
+      {/* === BACK WALL — dark wood paneling === */}
+      <rect x="0" y="0" width="320" height="108" fill="#1c0c04"/>
+      {/* Vertical wall panel dividers */}
+      {[53, 106, 159, 212, 267].map((x) => (
+        <rect key={x} x={x - 0.5} y="0" width="1.5" height="108" fill="#2d1605" opacity="0.8"/>
+      ))}
+      {/* Horizontal wainscoting rail */}
+      <rect x="0" y="90" width="320" height="5" fill="#3d1e08"/>
+      <rect x="0" y="90" width="320" height="1.5" fill="#c9a227" opacity="0.45"/>
+
+      {/* === JUDGE'S BENCH (elevated, center-back) === */}
+      {/* Tall back panel / high bench surround */}
+      <rect x="108" y="6" width="104" height="72" rx="3" fill="#1e0d03"/>
+      <rect x="111" y="9" width="98" height="66" rx="2" fill="#2a1106"/>
+      {/* Decorative frame on back panel */}
+      <rect x="114" y="12" width="92" height="60" rx="2" fill="#1e0d03" opacity="0.7"/>
+      {/* "THE COURT" text plaque */}
+      <rect x="128" y="18" width="64" height="14" rx="2" fill="#3d1e08"/>
+      <rect x="130" y="20" width="60" height="10" rx="1.5" fill="#2a1106"/>
+      <text x="160" y="28" textAnchor="middle" fill="#c9a227" fontSize="6" fontFamily="Georgia, serif" fontWeight="bold">THE COURT</text>
+      {/* Scales of justice emblem */}
+      <text x="160" y="58" textAnchor="middle" fontSize="18" fill="#c9a227" opacity="0.9">⚖️</text>
+      {/* Judge's elevated platform step */}
+      <rect x="96" y="72" width="128" height="8" rx="1.5" fill="#4a2208"/>
+      <rect x="96" y="72" width="128" height="3" fill="#6b3010"/>
+      {/* Judge's desk surface */}
+      <rect x="88" y="58" width="144" height="18" rx="3" fill="#5c2a0a"/>
+      <rect x="88" y="58" width="144" height="4" rx="2" fill="#8b4513"/>
+      {/* Desk gold trim top */}
+      <rect x="88" y="58" width="144" height="1.5" fill="#c9a227" opacity="0.6"/>
+      {/* Desk front face */}
+      <rect x="91" y="61" width="138" height="13" rx="1.5" fill="#3d1a05"/>
+      {/* Gold trim bottom of desk */}
+      <rect x="88" y="76" width="144" height="1.5" fill="#c9a227" opacity="0.35"/>
+      {/* Judge nameplate */}
+      <rect x="124" y="64" width="72" height="8" rx="1.5" fill="#2a1106"/>
+      <rect x="126" y="65" width="68" height="6" rx="1" fill="#1e0d03"/>
+      <text x="160" y="70.5" textAnchor="middle" fill="#c9a227" fontSize="4.5" fontFamily="Georgia, serif">HON. JUDGE</text>
+      {/* Gavel on desk */}
+      <g transform="translate(218,59) rotate(-25)">
+        <rect x="-1" y="0" width="2.5" height="14" rx="1" fill="#6b3010"/>
+        <rect x="-5.5" y="-2" width="12" height="5.5" rx="1.5" fill="#3d1a05"/>
+        <rect x="-5.5" y="-2" width="4" height="5.5" rx="1" fill="#2a1106"/>
+      </g>
+      {/* Judge silhouette (partially visible behind bench) */}
+      <ellipse cx="160" cy="52" rx="12" ry="9" fill="#120802"/>
+      <rect x="149" y="51" width="22" height="6" rx="1.5" fill="#f5f0e8" opacity="0.2"/>
+
+      {/* === WITNESS STAND (left of judge bench) === */}
+      {/* Stand railing posts */}
+      <rect x="14" y="60" width="2.5" height="48" rx="1" fill="#7a3d0f"/>
+      <rect x="74" y="60" width="2.5" height="48" rx="1" fill="#7a3d0f"/>
+      {/* Stand top rail */}
+      <rect x="12" y="58" width="66" height="6" rx="2" fill="#8b4513"/>
+      <rect x="12" y="58" width="66" height="2" fill="#a05226"/>
+      {/* Stand body */}
+      <rect x="16" y="64" width="61" height="44" rx="1.5" fill="#4a2208"/>
+      {/* Wood grain lines */}
+      {[70, 76, 82, 88, 94, 100].map((y) => (
+        <line key={y} x1="16" y1={y} x2="77" y2={y} stroke="#3d1a05" strokeWidth="0.5" opacity="0.5"/>
+      ))}
+      {/* Witness stand label */}
+      <rect x="20" y="88" width="57" height="9" rx="1.5" fill="#3d1a05"/>
+      <text x="48" y="95" textAnchor="middle" fill="#c9a227" fontSize="4.5" fontFamily="Georgia, serif">WITNESS</text>
+      {/* Small mic on stand */}
+      <rect x="45" y="62" width="2" height="8" rx="0.5" fill="#555"/>
+      <ellipse cx="46" cy="62" rx="3.5" ry="2.5" fill="#444"/>
+
+      {/* === FLOOR (wood parquet) === */}
+      <rect x="0" y="108" width="320" height="77" fill="#6b3a10"/>
+      {/* Floor plank lines (horizontal) */}
+      {[113, 118, 123, 128, 133, 138, 143, 148, 153, 158, 163, 168, 173, 178].map((y) => (
+        <line key={y} x1="0" y1={y} x2="320" y2={y} stroke="#5c3010" strokeWidth="0.4" opacity="0.55"/>
+      ))}
+      {/* Floor vertical separators */}
+      {[40, 80, 120, 160, 200, 240, 280].map((x) => (
+        <line key={x} x1={x} y1="108" x2={x} y2="185" stroke="#5c3010" strokeWidth="0.3" opacity="0.4"/>
+      ))}
+
+      {/* === PROSECUTION TABLE (lower-left) === */}
+      {/* Table top surface */}
+      <rect x="10" y="118" width="120" height="7" rx="2" fill="#8b4513"/>
+      <rect x="10" y="118" width="120" height="2.5" fill="#a05226"/>
+      {/* Table body */}
+      <rect x="13" y="123" width="114" height="30" rx="1" fill="#4a2208"/>
+      {/* Front face */}
+      <rect x="13" y="124" width="114" height="26" fill="#3d1a05"/>
+      {/* Gold bottom trim */}
+      <rect x="10" y="152" width="120" height="1.5" fill="#c9a227" opacity="0.3"/>
+      {/* Nameplate */}
+      <rect x="22" y="134" width="88" height="9" rx="1.5" fill="#2a1106"/>
+      <text x="66" y="141" textAnchor="middle" fill="#c9a227" fontSize="5" fontFamily="Georgia, serif">PROSECUTION</text>
+      {/* Papers / documents on table */}
+      <rect x="16" y="115" width="14" height="10" rx="0.5" fill="#f5f0e8" opacity="0.65"/>
+      <rect x="22" y="113" width="14" height="10" rx="0.5" fill="#f5f0e8" opacity="0.5"/>
+      <rect x="28" y="115" width="14" height="10" rx="0.5" fill="#eee8d5" opacity="0.4"/>
+      {/* Table legs */}
+      <rect x="14" y="152" width="5" height="12" rx="1" fill="#3d1a05"/>
+      <rect x="121" y="152" width="5" height="12" rx="1" fill="#3d1a05"/>
+      {/* People silhouettes sitting at table */}
+      <ellipse cx="55" cy="118" rx="8" ry="5" fill="#1a0a02" opacity="0.75"/>
+      <ellipse cx="55" cy="113" rx="6" ry="6" fill="#241005" opacity="0.75"/>
+      <ellipse cx="85" cy="118" rx="8" ry="5" fill="#1a0a02" opacity="0.7"/>
+      <ellipse cx="85" cy="113" rx="6" ry="6" fill="#241005" opacity="0.7"/>
+
+      {/* === DEFENSE TABLE (lower-right) === */}
+      {/* Table top surface */}
+      <rect x="190" y="118" width="120" height="7" rx="2" fill="#8b4513"/>
+      <rect x="190" y="118" width="120" height="2.5" fill="#a05226"/>
+      {/* Table body */}
+      <rect x="193" y="123" width="114" height="30" rx="1" fill="#4a2208"/>
+      {/* Front face */}
+      <rect x="193" y="124" width="114" height="26" fill="#3d1a05"/>
+      {/* Gold bottom trim */}
+      <rect x="190" y="152" width="120" height="1.5" fill="#c9a227" opacity="0.3"/>
+      {/* Nameplate */}
+      <rect x="210" y="134" width="80" height="9" rx="1.5" fill="#2a1106"/>
+      <text x="250" y="141" textAnchor="middle" fill="#c9a227" fontSize="5" fontFamily="Georgia, serif">DEFENSE</text>
+      {/* Papers / documents */}
+      <rect x="290" y="115" width="14" height="10" rx="0.5" fill="#f5f0e8" opacity="0.65"/>
+      <rect x="282" y="113" width="14" height="10" rx="0.5" fill="#f5f0e8" opacity="0.5"/>
+      {/* Table legs */}
+      <rect x="194" y="152" width="5" height="12" rx="1" fill="#3d1a05"/>
+      <rect x="301" y="152" width="5" height="12" rx="1" fill="#3d1a05"/>
+      {/* People silhouettes */}
+      <ellipse cx="235" cy="118" rx="8" ry="5" fill="#1a0a02" opacity="0.7"/>
+      <ellipse cx="235" cy="113" rx="6" ry="6" fill="#241005" opacity="0.7"/>
+      <ellipse cx="265" cy="118" rx="8" ry="5" fill="#1a0a02" opacity="0.75"/>
+      <ellipse cx="265" cy="113" rx="6" ry="6" fill="#241005" opacity="0.75"/>
+
+      {/* === CENTER AISLE (between tables) === */}
+      <rect x="133" y="108" width="54" height="77" fill="#5c3010" opacity="0.5"/>
+
+      {/* === BAR / RAILING separating court from gallery === */}
+      <rect x="0" y="163" width="320" height="5" rx="2" fill="#7a3d0f"/>
+      <rect x="0" y="163" width="320" height="2" fill="#8b4513"/>
+      {/* Railing posts */}
+      {[18, 55, 92, 130, 170, 210, 248, 285, 310].map((x) => (
+        <rect key={x} x={x} y="156" width="3" height="12" rx="1" fill="#7a3d0f"/>
+      ))}
+
+      {/* === GALLERY / AUDIENCE PEWS === */}
+      <rect x="0" y="168" width="320" height="17" fill="#2d1205"/>
+      {/* Pew back */}
+      <rect x="3" y="169" width="314" height="10" rx="2" fill="#3d1a05"/>
+      <rect x="3" y="169" width="314" height="3.5" fill="#4a2208"/>
+      {/* Seated audience silhouettes */}
+      {[22, 52, 82, 112, 142, 178, 208, 238, 268, 298].map((x) => (
+        <g key={x}>
+          <ellipse cx={x} cy="169" rx="8" ry="4.5" fill="#1a0a02" opacity="0.85"/>
+          <ellipse cx={x} cy="164" rx="6" ry="6.5" fill="#241005" opacity="0.85"/>
+        </g>
+      ))}
+
+      {/* === AMBIENT LIGHTING overlay === */}
+      <ellipse cx="160" cy="60" rx="90" ry="50" fill="rgba(245,230,170,0.04)"/>
+      <ellipse cx="160" cy="40" rx="60" ry="30" fill="rgba(245,230,170,0.03)"/>
     </svg>
   );
 }
 
-/* Gavel */
-function Gavel({ slam }: { slam: boolean }) {
+/* Small judge icon for quiz phase header */
+function JudgeIcon() {
   return (
-    <div className={slam ? "gavel-anim" : ""} style={{ display:"inline-block", fontSize: 42, transformOrigin:"80% 80%" }}>
-      🔨
-    </div>
+    <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+      <rect x="4" y="28" width="44" height="22" rx="3" fill="#3d1a05"/>
+      <rect x="4" y="28" width="44" height="5" rx="2" fill="#5c2a0a"/>
+      <rect x="4" y="28" width="44" height="1.5" fill="#c9a227" opacity="0.6"/>
+      <rect x="14" y="32" width="24" height="6" rx="1.5" fill="#2a1106"/>
+      <text x="26" y="37" textAnchor="middle" fill="#c9a227" fontSize="4" fontFamily="Georgia, serif">JUDGE</text>
+      <circle cx="26" cy="18" r="12" fill="#d4956a"/>
+      <path d="M14 16 Q15 4 26 8 Q37 4 38 16 Q32 8 26 10 Q20 8 14 16Z" fill="#f5f0e8"/>
+      <path d="M14 16 Q12 22 14 27" stroke="#f5f0e8" strokeWidth="4" strokeLinecap="round" fill="none"/>
+      <path d="M38 16 Q40 22 38 27" stroke="#f5f0e8" strokeWidth="4" strokeLinecap="round" fill="none"/>
+      <circle cx="22" cy="18" r="2.5" fill="white"/><circle cx="30" cy="18" r="2.5" fill="white"/>
+      <circle cx="22.5" cy="18.3" r="1.6" fill="#1a0a0a"/><circle cx="30.5" cy="18.3" r="1.6" fill="#1a0a0a"/>
+      <ellipse cx="26" cy="22" rx="2" ry="1.3" fill="#c0785a"/>
+      <path d="M22 25 Q26 28 30 25" stroke="#8b4513" strokeWidth="1" fill="none" strokeLinecap="round"/>
+    </svg>
   );
 }
 
@@ -107,8 +263,22 @@ export default function QuizScreen() {
   const [locked, setLocked]             = useState(false);
   const [screenFlash, setScreenFlash]   = useState<"" | "green" | "red">("");
   const [unlockedNext, setUnlockedNext] = useState<string | null>(null);
-  const [gavelSlam, setGavelSlam]       = useState(false);
   const scoreRef = useRef(0);
+
+  // ── Fix 1: Reset all quiz state when navigating to a new mission ──
+  useEffect(() => {
+    setPhase("brief");
+    setCurrent(0);
+    scoreRef.current = 0;
+    setScore(0);
+    setSelected(null);
+    setLocked(false);
+    setAnswerStates([]);
+    setUnlockedNext(null);
+    setScreenFlash("");
+    setXpPopups([]);
+    setCoinPopups([]);
+  }, [islandId, missionId]);
 
   const q = questions[current];
 
@@ -128,15 +298,7 @@ export default function QuizScreen() {
     if (q) { setAnswerStates(new Array(q.options.length).fill("idle")); setSelected(null); setLocked(false); }
   }, [current, q]);
 
-  // Gavel slam on courtroom brief load
-  useEffect(() => {
-    if (isCourtroom && phase === "brief") {
-      setTimeout(() => setGavelSlam(true), 400);
-      setTimeout(() => setGavelSlam(false), 1200);
-    }
-  }, [isCourtroom, phase]);
-
-  // Auto-navigate when countdown hits 0
+  // Auto-navigate when countdown hits 0 — goes to brief (default phase on mount)
   useEffect(() => {
     if (autoNavActive && countdown === 0 && nextMission) {
       navigate(`/island/${islandId}/mission/${nextMission.id}`);
@@ -199,7 +361,6 @@ export default function QuizScreen() {
     return (
       <div className="game-bg w-full min-h-screen">
         <Starfield />
-        {/* Screen flash overlay */}
         {screenFlash && (
           <div className={`fixed inset-0 z-50 pointer-events-none ${screenFlash === "green" ? "bg-green-500 screen-flash-green" : "bg-red-500 screen-flash-red"}`}/>
         )}
@@ -215,11 +376,12 @@ export default function QuizScreen() {
             </div>
           </div>
 
-          {/* Courtroom special header */}
+          {/* Courtroom scene illustration — full redesign */}
           {isCourtroom && (
-            <div className="flex flex-col items-center mb-4 gap-2">
-              <JudgeChar />
-              <Gavel slam={gavelSlam} />
+            <div className="flex flex-col items-center mb-3 gap-2">
+              <div className="w-full overflow-hidden rounded-xl" style={{ border:"1px solid rgba(201,162,39,0.3)", boxShadow:"0 0 32px rgba(201,162,39,0.15)" }}>
+                <CourtroomScene />
+              </div>
               <p className="text-xs text-yellow-300 font-bold text-center" style={{ fontFamily:"'Press Start 2P', monospace", fontSize: 9 }}>
                 ORDER IN THE COURT!
               </p>
@@ -292,13 +454,12 @@ export default function QuizScreen() {
 
   /* ─────────────── RESULT PHASE ─────────────── */
   if (phase === "result") {
-    const ringCircumference = 2 * Math.PI * 18; // r=18
+    const ringCircumference = 2 * Math.PI * 18;
     return (
       <div className="game-bg w-full min-h-screen">
         <Starfield />
         <div className="relative z-10 page-enter flex flex-col items-center justify-center min-h-screen px-6 py-10 text-center gap-5">
 
-          {/* Island unlocked banner */}
           {unlockedNext && nextIsland && (
             <div className="w-full max-w-xs rounded-2xl px-5 py-4 flex items-center gap-3 animate-bounce"
               style={{ background:"linear-gradient(135deg,#b45309,#f59e0b)", boxShadow:"0 8px 32px rgba(245,158,11,0.5)" }}>
@@ -310,11 +471,9 @@ export default function QuizScreen() {
             </div>
           )}
 
-          {/* Rank emoji */}
           <div className="text-7xl celebrate">{rank.emoji}</div>
           <h2 className="font-black" style={{ fontFamily:"'Press Start 2P', monospace", fontSize:14, color: rank.color }}>{rank.title}</h2>
 
-          {/* Score card */}
           <div className="game-card px-8 py-5 flex flex-col items-center gap-2 w-full max-w-xs">
             <p className="text-5xl font-black" style={{ color: rank.color }}>{score}/{questions.length}</p>
             <p className="text-xs text-purple-300 font-semibold">Questions Correct</p>
@@ -325,7 +484,6 @@ export default function QuizScreen() {
             </div>
           </div>
 
-          {/* Auto-navigate countdown */}
           {nextMission && (
             <div className="flex flex-col items-center gap-2">
               <div className="relative w-12 h-12">
@@ -342,7 +500,6 @@ export default function QuizScreen() {
             </div>
           )}
 
-          {/* Buttons */}
           <div className="flex flex-col w-full max-w-xs gap-3">
             {nextMission && (
               <button
@@ -389,12 +546,10 @@ export default function QuizScreen() {
     <div className="game-bg w-full min-h-screen">
       <Starfield />
 
-      {/* Screen flash overlay */}
       {screenFlash && (
         <div className={`fixed inset-0 z-50 pointer-events-none ${screenFlash === "green" ? "bg-green-500 screen-flash-green" : "bg-red-500 screen-flash-red"}`}/>
       )}
 
-      {/* XP + Coin popups */}
       {xpPopups.map((p) => (
         <div key={p.id} className="xp-float fixed z-40 font-black text-base pointer-events-none"
           style={{ left:`${p.x}%`, top:`${p.y}%`, color:"#a855f7", textShadow:"0 0 12px rgba(168,85,247,0.8)", fontFamily:"'Press Start 2P', monospace", fontSize:11 }}>
@@ -428,10 +583,10 @@ export default function QuizScreen() {
           </div>
         </div>
 
-        {/* Courtroom judge */}
+        {/* Courtroom quiz header — compact judge icon */}
         {isCourtroom && (
           <div className="flex flex-col items-center pt-3 pb-1">
-            <JudgeChar />
+            <JudgeIcon />
             <p className="text-[8px] font-black text-yellow-400 mt-1" style={{ fontFamily:"'Press Start 2P', monospace" }}>JUDGE ASKS:</p>
           </div>
         )}
