@@ -3,20 +3,6 @@ import Anthropic from "@anthropic-ai/sdk";
 
 const chatRouter = Router();
 
-function getAnthropicClient() {
-  const baseURL = process.env.AI_INTEGRATIONS_ANTHROPIC_BASE_URL;
-  const apiKey = process.env.AI_INTEGRATIONS_ANTHROPIC_API_KEY ?? process.env.ANTHROPIC_API_KEY;
-
-  if (!apiKey) {
-    throw new Error("No Anthropic API key configured");
-  }
-
-  return new Anthropic({
-    apiKey,
-    ...(baseURL ? { baseURL } : {}),
-  });
-}
-
 chatRouter.post("/chat", async (req, res) => {
   const { messages } = req.body as {
     messages: Array<{ role: "user" | "assistant"; content: string }>;
@@ -27,20 +13,23 @@ chatRouter.post("/chat", async (req, res) => {
     return;
   }
 
+  const apiKey = process.env.VITE_ANTHROPIC_API_KEY;
+  if (!apiKey) {
+    res.status(500).json({ error: "VITE_ANTHROPIC_API_KEY not configured" });
+    return;
+  }
+
   try {
-    const anthropic = getAnthropicClient();
+    const anthropic = new Anthropic({ apiKey });
 
     const response = await anthropic.messages.create({
-      model: "claude-haiku-4-5",
-      max_tokens: 256,
-      system:
-        "You are Wise Owl, a friendly AI assistant in the RightQuest children's rights learning app. You help children aged 8-16 understand their rights in simple, encouraging language. Keep responses short (2-3 sentences max). Use emojis occasionally. Topics: education rights, health rights, identity rights, safety rights, Indian Constitution, UNCRC.",
+      model: "claude-sonnet-4-20250514",
+      max_tokens: 200,
+      system: "You are Guardian Owl helping children understand rights. Simple language, under 3 sentences, start with Hoot!",
       messages,
     });
 
-    const text =
-      response.content.find((c) => c.type === "text")?.text ?? "";
-    res.json({ reply: text });
+    res.json({ reply: response.content[0].text });
   } catch (err) {
     req.log.error({ err }, "Chat error");
     res.status(500).json({ error: "Internal server error" });
