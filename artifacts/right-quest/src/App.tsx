@@ -8,6 +8,7 @@ import QuizScreen from "@/pages/QuizScreen";
 import AuthPage from "@/pages/AuthPage";
 import Leaderboard from "@/pages/Leaderboard";
 import NotFound from "@/pages/not-found";
+import SafetyButton from "@/components/SafetyButton";
 
 const queryClient = new QueryClient();
 
@@ -44,6 +45,7 @@ function App() {
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
             <Router />
           </WouterRouter>
+          <SafetyButton />
         </GameProvider>
       </AuthProvider>
     </QueryClientProvider>
