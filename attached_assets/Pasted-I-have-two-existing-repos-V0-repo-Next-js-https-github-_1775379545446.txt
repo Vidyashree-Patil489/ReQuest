@@ -1,0 +1,68 @@
+I have two existing repos:
+
+V0 repo (Next.js): https://github.com/Vidyashree-Patil489/right-quest-learning-app
+Lovable repo (Vite + React + Supabase): https://github.com/Vidyashree-Patil489/rights-quest-heroes
+
+I want to build a children's rights education app called RightQuest by combining the best of both. Use the Lovable repo as the base (keep all Supabase logic, auth, and existing quiz data). Redesign the entire UI as follows:
+
+PAGE 1 — Island Map (Home Screen)
+Full screen dark navy/purple starfield background (#0d0a1a) with tiny animated twinkling white dots as stars. At the top left show: "Lv 5" badge in orange + "XP 640/1000" with a horizontal glowing blue progress bar. At top right show a trophy icon with count "3".
+In the center, render 5 circular island nodes connected by a glowing curved SVG path (lime green to cyan gradient stroke, animated dash). Islands are:
+
+Education Island (top center, UNLOCKED — glowing green pulse animation, school emoji 🏫)
+Health Island (middle right, LOCKED — dark gray, padlock icon 🔒, heart emoji ❤️)
+Identity Island (middle left, LOCKED — dark gray, padlock icon, ID card emoji 🪪)
+Safety Island (bottom right, LOCKED — dark gray, padlock icon, shield emoji 🛡️)
+Courtroom (bottom center, LOCKED — dark gray, padlock icon, gavel emoji ⚖️, only unlocks when all 4 islands complete)
+
+Each island is a circular div (120px diameter) with the emoji centered, island name below in white 12px font. Locked islands have 50% opacity overlay with a padlock. Unlocked island has a box-shadow pulse animation in green.
+Bottom right: an animated owl character (use a large 🦉 emoji with a subtle floating up-down animation) inside a circular golden button. Clicking it opens the AI chatbot panel.
+Bottom left: a cartoon kid character illustration — use an inline SVG of a simple cute girl character with dark hair, pink outfit, sitting and reading a book. Keep it simple but colorful.
+Title "RightQuest" in large bold white font centered at top, subtitle "Learn About Children's Rights! ✨" in yellow below it.
+Clicking Education Island navigates to the Mission Screen for that island.
+
+PAGE 2 — Mission Screen (Education Island)
+Dark atmospheric background (deep purple #1a1030). Top has a back arrow + "Education Island 🏫" title in white + XP badge.
+Show 3 mission cards stacked vertically. Each card:
+
+Background: #1e1535 dark card
+Left glowing border: 3px solid gradient (red to orange)
+Card title in white bold (e.g. "Mission 1: Right to Education")
+Short description in muted gray text
+Right side: a small 3D-style cartoon kid character (use simple inline SVG or emoji-based illustration)
+Bottom: red "Start Mission →" button
+Completion status badge (locked/available/completed)
+
+Mission data to use:
+
+Mission 1: "Right to Education" — "Every child has the right to free and quality education"
+Mission 2: "School for All" — "Learn why inclusive education matters for every child"
+Mission 3: "Knowledge is Power" — "Discover how education protects all other rights"
+
+Clicking "Start Mission" navigates to the Quiz Screen for that mission.
+
+PAGE 3 — Quiz Screen
+Keep existing quiz logic from Supabase. Style it as:
+
+Dark starfield background matching home screen
+Question in large white text centered
+4 answer option buttons in a 2x2 grid — dark card style (#1e1535), border becomes green on correct / red on wrong with animation
+XP earned animation (+50 XP) floats up when correct answer selected
+Progress bar at top showing question number
+After last question: show result screen with score, rank title, and "Return to Map" button
+
+
+PAGE 4 — Owl AI Chatbot Panel
+Sliding panel from the right (or bottom on mobile). Dark card background. Header: 🦉 "Wise Owl" in gold font. Chat messages area with scroll. User messages on right in red bubbles, owl responses on left in dark purple bubbles with owl avatar.
+Connect to Anthropic Claude API (claude-haiku-3-5) using fetch. System prompt:
+"You are Wise Owl, a friendly AI assistant in the RightQuest children's rights learning app. You help children aged 8-16 understand their rights in simple, encouraging language. Keep responses short (2-3 sentences max). Use emojis occasionally. Topics: education rights, health rights, identity rights, safety rights, Indian Constitution, UNCRC."
+Add the API key as an environment variable ANTHROPIC_API_KEY. Text input at bottom with a send button.
+
+GENERAL STYLING:
+
+Font: use Google Fonts 'Cinzel' for headings, system sans-serif for body
+Color palette: #0d0a1a (bg), #1e1535 (cards), #e8b84b (gold), #c0392b (red accent), #b0c4de (muted text)
+All page transitions: fadeIn + slight upward slide (CSS animation 0.4s ease)
+Mobile responsive — works on 375px width screens
+Use React Router for navigation between pages
+Keep all existing Supabase auth and data fetching from the Lovable repo unchanged
