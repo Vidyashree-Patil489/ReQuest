@@ -1,29 +1,54 @@
 modules = ["nodejs-24"]
 
-[[artifacts]]
-id = "artifacts/api-server"
+  [[artifacts]]
+  id = "artifacts/right-quest"
 
-[[artifacts]]
-id = "artifacts/mockup-sandbox"
+  [[artifacts]]
+  id = "artifacts/api-server"
 
-[deployment]
-router = "application"
-deploymentTarget = "autoscale"
+  [[artifacts]]
+  id = "artifacts/mockup-sandbox"
 
-[deployment.postBuild]
-args = ["pnpm", "store", "prune"]
-env = { "CI" = "true" }
+  [deployment]
+  router = "application"
+  deploymentTarget = "autoscale"
 
-[workflows]
-runButton = "Project"
+  [deployment.postBuild]
+  args = ["pnpm", "store", "prune"]
+  env = { "CI" = "true" }
 
-[agent]
-stack = "PNPM_WORKSPACE"
-expertMode = true
+  [workflows]
+  runButton = "Project"
 
-[postMerge]
-path = "scripts/post-merge.sh"
-timeoutMs = 20000
+  [[workflows.workflow]]
+  name = "Project"
+  mode = "parallel"
+  author = "agent"
 
-[nix]
-packages = ["zip"]
+  [[workflows.workflow.tasks]]
+  task = "workflow.run"
+  args = "Start application"
+
+  [[workflows.workflow]]
+  name = "Start application"
+  author = "agent"
+
+  [workflows.workflow.metadata]
+  outputType = "webview"
+
+  [[workflows.workflow.tasks]]
+  task = "shell.exec"
+  args = "PORT=25424 BASE_PATH=/ pnpm --filter @workspace/right-quest run dev & PORT=8080 pnpm --filter @workspace/api-server run dev & wait"
+  waitForPort = 25424
+
+  [agent]
+  stack = "PNPM_WORKSPACE"
+  expertMode = true
+
+  [postMerge]
+  path = "scripts/post-merge.sh"
+  timeoutMs = 20000
+
+  [nix]
+  packages = ["zip"]
+  
