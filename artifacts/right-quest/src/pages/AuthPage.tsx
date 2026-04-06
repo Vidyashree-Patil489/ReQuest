@@ -19,7 +19,12 @@ export default function AuthPage() {
     try {
       if (mode === "signup") {
         if (!username.trim()) { setError("Username is required"); setLoading(false); return; }
-        const { data, error: signUpErr } = await supabase.auth.signUp({ email, password });
+        const confirmUrl = `${window.location.origin}${import.meta.env.BASE_URL}auth/confirm`;
+        const { data, error: signUpErr } = await supabase.auth.signUp({
+          email,
+          password,
+          options: { emailRedirectTo: confirmUrl },
+        });
         if (signUpErr) throw signUpErr;
         if (data.user) {
           await supabase.from("profiles").upsert({

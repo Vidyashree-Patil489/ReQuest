@@ -6,6 +6,7 @@ import IslandMap from "@/pages/IslandMap";
 import MissionScreen from "@/pages/MissionScreen";
 import QuizScreen from "@/pages/QuizScreen";
 import AuthPage from "@/pages/AuthPage";
+import AuthConfirmPage from "@/pages/AuthConfirmPage";
 import Leaderboard from "@/pages/Leaderboard";
 import NotFound from "@/pages/not-found";
 import SafetyButton from "@/components/SafetyButton";
@@ -28,6 +29,7 @@ function ProtectedRoute({ component: Component }: { component: React.ComponentTy
 function Router() {
   return (
     <Switch>
+      <Route path="/auth/confirm" component={AuthConfirmPage} />
       <Route path="/" component={() => <ProtectedRoute component={IslandMap} />} />
       <Route path="/island/:islandId" component={() => <ProtectedRoute component={MissionScreen} />} />
       <Route path="/island/:islandId/mission/:missionId" component={() => <ProtectedRoute component={QuizScreen} />} />

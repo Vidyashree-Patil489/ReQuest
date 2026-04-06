@@ -1,0 +1,92 @@
+Here's the modified prompt with all your specific assets and details integrated:
+
+---
+
+**Development Sprint: UI, Audio & System Fixes**
+
+**Objective:** Implement specific UI layouts, asset updates, audio triggers, and critical bug fixes for the sign-up flow and AI assistant.
+
+---
+
+**1. Quiz Scene Layout (Split View)**
+
+Update `artifacts/right-quest/src/components/IslandQuizAnim.tsx` to accept both `islandId` AND `missionId` as props and render a unique animation for each of the 15 missions:
+
+- Education M1 (Right to Education) → books opening animation
+- Education M2 (School for All) → kids entering school gate animation
+- Education M3 (Knowledge is Power) → lightbulb growing/glowing animation
+- Health M1 (Right to Healthcare) → heartbeat pulse animation
+- Health M2 (Mental Health Matters) → brain with thought bubbles floating animation
+- Health M3 (No to Child Labour) → broken chain animation
+- Safety M1 (Safe from Harm) → shield protecting animation
+- Safety M2 (Online Safety) → laptop with lock animation
+- Safety M3 (Child Protection Laws) → gavel striking animation
+- Identity M1 (My Name, My Right) → birth certificate unrolling animation
+- Identity M2 (No to Discrimination) → diverse children holding hands animation
+- Identity M3 (Cultural Identity) → colorful flags waving animation
+- Courtroom M1 (My Voice in Court) → microphone with sound waves animation
+- Courtroom M2 (Juvenile Justice) → scales of justice balancing animation
+- Courtroom M3 (Legal Champions) → trophy with sparkles animation
+
+All animations must be pure CSS/SVG, looping, and fit inside the right panel. Update the call in `QuizScreen.tsx` from `<IslandQuizAnim islandId={islandId} />` to `<IslandQuizAnim islandId={islandId} missionId={missionId} />`. Do NOT touch any quiz logic, answer handling, law spotlight, or scoring.
+
+---
+
+**2. Homepage & Navigation Tweaks**
+
+In `artifacts/right-quest/src/pages/IslandMap.tsx`:
+
+- Replace island emoji icons with these image files from `public/images/islands/`:
+  - Education Island → `education-island.png`
+  - Health Island → `health-island.png`
+  - Safety Island → `safety-island.png`
+  - Identity Island → `identity-island.png`
+  - Courtroom Island → `courtroom-island.png`
+- Move the Help/Info button from top-left to top-right of the screen
+- Do NOT modify law displays, island unlock logic, XP system, or any other UI elements
+
+---
+
+**3. Critical Bug Fixes**
+
+**Sign-up Flow 404 Fix:**
+- In Supabase dashboard → Authentication → Email Templates → Confirm Signup, update the confirmation URL to: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email`
+- In `artifacts/right-quest/src/App.tsx` add a new route: `<Route path="/auth/confirm" component={AuthConfirmPage} />`
+- Create `artifacts/right-quest/src/pages/AuthConfirmPage.tsx` that calls `supabase.auth.verifyOtp()` with the token from the URL params, then redirects to `/` on success or shows an error on failure
+- Make sure `vite.config.ts` base URL matches the deployed Replit URL exactly
+
+**Owl Chatbot Fix:**
+- In `artifacts/right-quest/src/components/OwlChatbot.tsx`, ensure the component maintains a `messages` state array and an `input` state string
+- On send, append the user message to the array, then call the backend API at `artifacts/api-server/src/routes/chat.ts`
+- In `chat.ts`, verify the Anthropic API key is being read from Replit Secrets as `ANTHROPIC_API_KEY` and the fetch to `https://api.anthropic.com/v1/messages` includes the correct headers: `x-api-key`, `anthropic-version: 2023-06-01`, and `content-type: application/json`
+- The owl should use this system prompt: `"You are Owly, a friendly and wise owl guide in RightQuest. You help children aged 8-16 understand their legal rights in simple, fun language. Keep responses under 3 sentences. Be encouraging and warm."`
+- Display the response in the chat UI and scroll to the latest message automatically
+
+---
+
+**4. Dynamic Audio System**
+
+- Create `artifacts/right-quest/public/audio/` folder and add these files:
+  - `nav-music.mpeg` (background navigation music)
+  - `correct-answer.mpeg` (correct answer sound effect)
+  - `wrong-answer.mpeg` (wrong answer sound effect)
+
+- Create `artifacts/right-quest/src/hooks/useGameAudio.ts` with the following logic:
+  - Two Audio objects: one for background music (nav-music.mpeg, looping), one for sound effects
+  - Export a `playCorrect()` function that plays correct-answer.mpeg once
+  - Export a `playWrong()` function that plays wrong-answer.mpeg once
+  - Background music starts automatically on app load and loops continuously
+  - Background music pauses when quiz phase starts, resumes when quiz phase ends
+  - Add a global mute/unmute button (🔊/🔇) fixed to bottom-left of screen in `App.tsx`
+  - Music must not restart if already playing
+
+- In `artifacts/right-quest/src/pages/QuizScreen.tsx`:
+  - Call `playCorrect()` when a correct answer is selected (inside the `handleAnswer` function where `correct === true`)
+  - Call `playWrong()` when a wrong answer is selected
+  - Pause background music when `phase === "quiz"` starts, resume when phase changes to `"result"`
+
+---
+
+**Priority Order:** Fix sign-up 404 first → Fix owl chatbot second → then audio → then animations → then icons.
+
+**Important:** Do not touch any existing law display logic, Supabase table structure, scoring logic, XP system, or answer validation logic.

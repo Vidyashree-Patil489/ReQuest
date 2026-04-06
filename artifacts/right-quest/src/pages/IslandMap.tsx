@@ -168,7 +168,7 @@ export default function IslandMap() {
                 onClick={() => unlocked && navigate(`/island/${mi.id}`)}
               >
                 <div
-                  className={`flex items-center justify-center rounded-full text-4xl ${unlocked ? "island-unlocked island-glow" : ""}`}
+                  className={`flex items-center justify-center rounded-full overflow-hidden ${unlocked ? "island-unlocked island-glow" : ""}`}
                   style={{
                     width: 92, height: 92,
                     background: unlocked
@@ -179,7 +179,12 @@ export default function IslandMap() {
                     position: "relative",
                   }}
                 >
-                  <span style={{ fontSize: 36 }}>{data.emoji}</span>
+                  <img
+                    src={`/images/islands/${mi.id}.jpg`}
+                    alt={data.name}
+                    style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }}
+                    onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+                  />
                   {!unlocked && (
                     <div className="absolute inset-0 rounded-full flex items-center justify-center">
                       <span className="text-2xl">⛓️</span>
@@ -215,7 +220,7 @@ export default function IslandMap() {
         </div>
         <button
           onClick={() => setChatOpen((v) => !v)}
-          className="owl-float absolute bottom-5 right-4 flex items-center justify-center rounded-full btn-game"
+          className="owl-float absolute top-16 right-4 flex items-center justify-center rounded-full btn-game"
           style={{
             width: 60, height: 60,
             background: "radial-gradient(circle, #f59e0b, #d97706)",

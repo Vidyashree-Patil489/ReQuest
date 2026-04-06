@@ -113,9 +113,30 @@ export default function MissionScreen() {
                   {/* Left strip */}
                   <div className="flex flex-col items-center justify-center gap-1 px-3 py-4 min-w-[64px]"
                     style={{ background: done ? "linear-gradient(160deg,#16a34a,#22c55e)" : locked ? "#1f2937" : `linear-gradient(160deg, ${accent}cc, ${accent}66)` }}>
-                    <div className="w-9 h-9 rounded-xl flex items-center justify-center text-xl"
+                    <div className="w-9 h-9 rounded-xl overflow-hidden flex items-center justify-center text-xl"
                       style={{ background:"rgba(255,255,255,0.2)" }}>
-                      {done ? "✅" : locked ? "⛓️" : ["📖","🌍","💡","⚖️","🛡️"][idx]}
+                      {done ? (
+                        <span>✅</span>
+                      ) : locked ? (
+                        <span>⛓️</span>
+                      ) : (
+                        <img
+                          src={`/images/missions/${islandId}-${mission.id}.jpg`}
+                          alt={mission.title}
+                          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                          onError={(e) => {
+                            const el = e.currentTarget as HTMLImageElement;
+                            el.style.display = "none";
+                            const fallback = el.nextSibling as HTMLElement | null;
+                            if (fallback) fallback.style.display = "flex";
+                          }}
+                        />
+                      )}
+                      {!done && !locked && (
+                        <span style={{ display: "none" }}>
+                          {["📖","🌍","💡","⚖️","🛡️"][idx]}
+                        </span>
+                      )}
                     </div>
                     <p className="text-[9px] font-black text-white text-center">M{mission.id}</p>
                     <p className="text-[8px] font-bold text-center" style={{ color:"rgba(255,255,255,0.7)" }}>

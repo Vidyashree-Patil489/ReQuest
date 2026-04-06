@@ -1,0 +1,60 @@
+Here's the tightened version:
+
+---
+
+**RightQuest — Dev Sprint**
+
+Make the following changes. Do NOT touch law display logic, Supabase tables, scoring, XP, or answer validation.
+
+**1. Safety Button**
+Move the SafetyButton component from top-left to bottom-right on every page. It's in `artifacts/right-quest/src/components/SafetyButton.tsx`.
+
+**2. Homepage Icons + Help Button**
+In `IslandMap.tsx`: Replace island emojis with `<img>` tags pointing to these files in `public/images/islands/`:
+- education → `education-island.png`
+- health → `health-island.png`
+- safety → `safety-island.png`
+- identity → `identity-island.png`
+- courtroom → `courtroom-island.png`
+
+Also move the Help/Info button from top-left to top-right.
+
+**3. Mission Card Images**
+Already done in `MissionScreen.tsx` — just ensure the image map is wired correctly and images load from `public/images/missions/`.
+
+**4. Quiz Animations**
+In `IslandQuizAnim.tsx`, add `missionId` as a prop and render a unique looping CSS/SVG animation per mission:
+- education-1: books opening, education-2: kids at school gate, education-3: glowing lightbulb
+- health-1: heartbeat pulse, health-2: brain with thought bubbles, health-3: breaking chain
+- safety-1: shield pulse, safety-2: laptop with lock, safety-3: gavel strike
+- identity-1: certificate unrolling, identity-2: diverse kids holding hands, identity-3: flags waving
+- courtroom-1: mic with sound waves, courtroom-2: scales balancing, courtroom-3: trophy sparkle
+
+Update `QuizScreen.tsx` call to `<IslandQuizAnim islandId={islandId} missionId={missionId} />`.
+
+**5. Audio**
+Create `src/hooks/useGameAudio.ts`:
+- Background music: `public/audio/nav-music.mpeg` — loops on app load, pauses during quiz phase, resumes after
+- Correct answer: play `public/audio/correct-answer.mpeg` once
+- Wrong answer: play `public/audio/wrong-answer.mpeg` once
+- Add mute/unmute button 🔊/🔇 fixed bottom-left in `App.tsx`
+- In `QuizScreen.tsx` call `playCorrect()` / `playWrong()` inside `handleAnswer`, pause bg music when phase becomes `"quiz"`, resume when phase becomes `"result"`
+
+**6. Sign-up 404 Fix**
+- In Supabase dashboard → Auth → Email Templates → Confirm Signup, set URL to: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email`
+- Add route in `App.tsx`: `<Route path="/auth/confirm" component={AuthConfirmPage} />`
+- Create `pages/AuthConfirmPage.tsx`: read `token_hash` and `type` from URL params, call `supabase.auth.verifyOtp({ token_hash, type })`, redirect to `/` on success, show error on failure
+
+**7. Owl Chatbot Fix**
+In `OwlChatbot.tsx`:
+- Maintain `messages` array state and `input` string state
+- On send, append user message then POST to `/api/chat`
+- In `api-server/src/routes/chat.ts`, read `ANTHROPIC_API_KEY` from Replit Secrets, POST to `https://api.anthropic.com/v1/messages` with headers `x-api-key`, `anthropic-version: 2023-06-01`, `content-type: application/json`
+- Use system prompt: `"You are Owly, a friendly wise owl in RightQuest. Help children aged 8-16 understand legal rights simply. Max 3 sentences. Be warm and encouraging."`
+- Append response to messages array, auto-scroll to bottom
+
+**Priority:** Sign-up fix → Owl chatbot → Audio → Animations → Icons → Safety button
+
+---
+
+Short, direct, no fluff. Should fit in one Replit prompt easily!

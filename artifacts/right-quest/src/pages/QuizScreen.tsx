@@ -1,12 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import { useLocation, useParams } from "wouter";
-import { ArrowLeft, Zap, Lightbulb, ChevronRight, BookOpen } from "lucide-react";
+import { ArrowLeft, Zap, Lightbulb, ChevronRight, BookOpen, Volume2, VolumeX } from "lucide-react";
 import Starfield from "@/components/Starfield";
 import { islands, XP_PER_CORRECT, UNLOCK_ORDER } from "@/data/quizData";
 import { taskLaws } from "@/data/taskLaws";
 import { useGame } from "@/context/GameContext";
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/lib/supabase";
+import { useGameAudio } from "@/hooks/useGameAudio";
 
 type Phase = "brief" | "quiz" | "result";
 type AnswerState = "idle" | "correct" | "wrong";
@@ -485,6 +486,8 @@ export default function QuizScreen() {
   const isCourtroom = islandId === "courtroom";
   const theme = ISLAND_THEMES[islandId ?? "education"] ?? ISLAND_THEMES.education;
 
+  const { muted, toggleMute, playCorrect, playWrong } = useGameAudio();
+
   const [phase, setPhase]               = useState<Phase>("brief");
   const [current, setCurrent]           = useState(0);
   const [selected, setSelected]         = useState<number | null>(null);
@@ -547,6 +550,7 @@ export default function QuizScreen() {
       return "idle";
     }));
     if (correct) {
+      playCorrect();
       scoreRef.current += 1;
       setScore(scoreRef.current);
       addXP(XP_PER_CORRECT);
@@ -557,6 +561,7 @@ export default function QuizScreen() {
       setTimeout(() => { setXpPopups((p) => p.filter((e) => e.id !== id)); setCoinPopups((p) => p.filter((e) => e.id !== id)); }, 1300);
       setScreenFlash("green"); setTimeout(() => setScreenFlash(""), 500);
     } else {
+      playWrong();
       setScreenFlash("red"); setTimeout(() => setScreenFlash(""), 500);
     }
 
@@ -864,6 +869,23 @@ export default function QuizScreen() {
           }}>
             {score}/{questions.length}
           </div>
+          <button
+            onClick={toggleMute}
+            title={muted ? "Unmute" : "Mute"}
+            style={{
+              background: "rgba(255,255,255,0.08)",
+              border: `1px solid ${theme.accent}40`,
+              borderRadius: 8,
+              padding: "6px 8px",
+              color: theme.accent,
+              cursor: "pointer",
+              flexShrink: 0,
+              display: "flex",
+              alignItems: "center",
+            }}
+          >
+            {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+          </button>
         </div>
 
         {/* Main quiz area */}
